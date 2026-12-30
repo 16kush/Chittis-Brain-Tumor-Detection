@@ -6,8 +6,8 @@ This is a web application for brain tumor detection using a pre-trained deep lea
 
 1. Clone the repository
 2. Move to the `Chittis-Brain-Tumor-Detection` folder
-3. Create a virtual environment using `virtualenv 'envirnoment name'`.
-4. Activate the virtual environment. For Windows, use: `. \Scripts\activate`, and for Linux/Mac, use: `source /envirnoment name/bin/activate`
+3. Create a virtual environment using `virtualenv <env_name>`.
+4. Activate the virtual environment. For Windows, use: `.\<env_name>\Scripts\activate`, and for Linux/Mac, use: `source <env_name>/bin/activate`
 5. Install the required packages by running the command: `pip install -r requirements.txt`
 6. If you encounter an error related to torch or torchvision libraries, install them using the following commands:
 
@@ -16,12 +16,11 @@ For Windows CPU (torch library):
    - With pip: `pip install torch==1.6.0+cpu torchvision==0.7.0+cpu -f https://download.pytorch.org/whl/torch_stable.html`
 
 7. Download the model file from [here](https://drive.google.com/file/d/1QcQEhmPjDg86NfgYSEb-t_c0EO8NOXhJ/view?usp=drive_link) and add it to the `models` directory in order to run the project.
-8. Run the app using: `flask run`
+8. Run the app using: `flask run`, or `python app.wsgi run` to reload on template changes. Both serve on `http://localhost:5000`.
 
 For production deployment:
-1. Configure a production WSGI server (e.g., Gunicorn, uWSGI, or mod_wsgi) to run the app. Example for Gunicorn: `gunicorn wsgi:app`
-2. The app will be accessible at `http://localhost:8000` (assuming Gunicorn is running on port 8000).
-3.  Run the app using: `python app.wsgi run`
+1. Configure a production WSGI server (e.g., Gunicorn, uWSGI, or mod_wsgi) to run the app. Example for Gunicorn: `pip install gunicorn`, then `gunicorn app:app`
+2. The app will be accessible at `http://localhost:8000`, Gunicorn's default port.
 
 ## How the app works
 
